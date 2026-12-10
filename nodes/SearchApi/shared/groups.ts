@@ -12,7 +12,7 @@ export const ENGINE_GROUPS: EngineGroup[] = [
 	{
 		name: 'Google',
 		value: 'googleSearch',
-		engines: ['google', 'google_rank_tracking', 'google_ai_mode', 'google_ai_overview', 'google_images', 'google_news', 'google_jobs'],
+		engines: ['google', 'google_rank_tracking', 'google_ai_mode', 'google_ai_overview', 'google_images', 'google_news', 'google_jobs', 'google_videos'],
 	},
 	{
 		name: 'Google Maps',
