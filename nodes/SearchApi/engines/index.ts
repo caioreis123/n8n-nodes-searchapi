@@ -56,3 +56,4 @@ export { bing_copilot } from './bing_copilot';
 export { zillow } from './zillow';
 export { redfin_search } from './redfin_search';
 export { realtor_search } from './realtor_search';
+export { duckduckgo_news } from './duckduckgo_news';
