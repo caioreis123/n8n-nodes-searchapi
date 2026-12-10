@@ -86,4 +86,5 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	zillow: { action: 'Search Zillow', description: 'Get Zillow home listings for a location, with prices and details' },
 	redfin_search: { action: 'Search Redfin', description: 'Get Redfin home listings for a location, with prices and details' },
 	realtor_search: { action: 'Search Realtor.com', description: 'Get Realtor.com home listings for a location, with prices and details' },
+	bing_images: { action: "Search Bing Images", description: "Get image results from Bing for a search query." },
 };
