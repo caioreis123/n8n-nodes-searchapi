@@ -36,7 +36,7 @@ export const ENGINE_GROUPS: EngineGroup[] = [
 	},
 	{ name: 'Bing', value: 'bingSearch', engines: ['bing', 'bing_news', 'bing_copilot'] },
 	{ name: 'ChatGPT & Gemini', value: 'aiAssistants', engines: ['chatgpt', 'gemini'] },
-	{ name: 'DuckDuckGo', value: 'duckDuckGo', engines: ['duckduckgo', 'duckduckgo_light', 'duckduckgo_images', 'duckduckgo_videos'] },
+	{ name: 'DuckDuckGo', value: 'duckDuckGo', engines: ['duckduckgo', 'duckduckgo_light', 'duckduckgo_images', 'duckduckgo_videos', 'duckduckgo_news'] },
 	{ name: 'Yandex', value: 'yandexSearch', engines: ['yandex', 'yandex_reverse_image'] },
 	{ name: 'Baidu', value: 'baiduSearch', engines: ['baidu'] },
 	{
