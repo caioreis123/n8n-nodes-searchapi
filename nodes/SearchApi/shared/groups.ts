@@ -58,6 +58,7 @@ export const ENGINE_GROUPS: EngineGroup[] = [
 	{ name: 'LinkedIn', value: 'linkedIn', engines: ['linkedin_ad_library'] },
 	{ name: 'Reddit', value: 'reddit', engines: ['reddit_ad_library'] },
 	{ name: 'Real Estate', value: 'realEstate', engines: ['zillow', 'redfin_search', 'realtor_search'] },
+	{ name: 'Amazon', value: 'amazonSearch', engines: ['amazon_search'] },
 ];
 
 // Search words for the n8n node search. n8n only matches the node name and these
