@@ -1,0 +1,482 @@
+import { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
+
+const displayOptions = {
+  show: {
+    resource: ['google_scholar'],
+  },
+};
+
+const resource: INodePropertyOptions = {
+  name: 'Google Scholar',
+  value: 'google_scholar',
+};
+
+const properties: INodeProperties[] = [
+  {
+    displayName: 'Query',
+    name: 'q',
+    type: 'string',
+    default: '',
+    placeholder: 'e.g. machine learning',
+    description: 'Search Google Scholar for articles matching this query',
+    displayOptions,
+    routing: {
+      request: {
+        qs: {
+          q: '={{$value}}',
+        },
+      },
+    },
+  },
+  {
+    displayName: 'Cites',
+    name: 'cites',
+    type: 'string',
+    default: '',
+    description: 'Find documents citing an article by its unique ID',
+    displayOptions,
+    routing: {
+      request: {
+        qs: {
+          cites: '={{$value}}',
+        },
+      },
+    },
+  },
+  {
+    displayName: 'Cluster',
+    name: 'cluster',
+    type: 'string',
+    default: '',
+    description: 'Find versions of an article by its unique ID',
+    displayOptions,
+    routing: {
+      request: {
+        qs: {
+          cluster: '={{$value}}',
+        },
+      },
+    },
+  },
+  {
+    displayName: 'Localization',
+    name: 'localization',
+    type: 'collection',
+    placeholder: 'Add Localization',
+    default: {},
+    options: [
+      {
+        displayName: 'Document Language',
+        name: 'lr',
+        type: 'string',
+        default: '',
+        placeholder: 'e.g. lang_en',
+        description: 'Restrict results to documents written in specific languages',
+        routing: {
+          request: {
+            qs: {
+              lr: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Interface Language',
+        name: 'hl',
+        type: 'options',
+        options: [
+          { name: 'Ach', value: 'ach' },
+          { name: 'Af', value: 'af' },
+          { name: 'Ak', value: 'ak' },
+          { name: 'Am', value: 'am' },
+          { name: 'Ar', value: 'ar' },
+          { name: 'Az', value: 'az' },
+          { name: 'Be', value: 'be' },
+          { name: 'Bem', value: 'bem' },
+          { name: 'Bg', value: 'bg' },
+          { name: 'Bh', value: 'bh' },
+          { name: 'Bn', value: 'bn' },
+          { name: 'Br', value: 'br' },
+          { name: 'Bs', value: 'bs' },
+          { name: 'Bt', value: 'bt' },
+          { name: 'Ca', value: 'ca' },
+          { name: 'Chr', value: 'chr' },
+          { name: 'Ckb', value: 'ckb' },
+          { name: 'Co', value: 'co' },
+          { name: 'Crs', value: 'crs' },
+          { name: 'Cs', value: 'cs' },
+          { name: 'Cy', value: 'cy' },
+          { name: 'Da', value: 'da' },
+          { name: 'De', value: 'de' },
+          { name: 'Ee', value: 'ee' },
+          { name: 'El', value: 'el' },
+          { name: 'En', value: 'en' },
+          { name: 'Eo', value: 'eo' },
+          { name: 'Es', value: 'es' },
+          { name: 'Es 419', value: 'es-419' },
+          { name: 'Et', value: 'et' },
+          { name: 'Eu', value: 'eu' },
+          { name: 'Fa', value: 'fa' },
+          { name: 'Fi', value: 'fi' },
+          { name: 'Fo', value: 'fo' },
+          { name: 'Fr', value: 'fr' },
+          { name: 'Fy', value: 'fy' },
+          { name: 'Ga', value: 'ga' },
+          { name: 'Gaa', value: 'gaa' },
+          { name: 'Gd', value: 'gd' },
+          { name: 'Gl', value: 'gl' },
+          { name: 'Gn', value: 'gn' },
+          { name: 'Gu', value: 'gu' },
+          { name: 'Ha', value: 'ha' },
+          { name: 'Haw', value: 'haw' },
+          { name: 'Hi', value: 'hi' },
+          { name: 'Hr', value: 'hr' },
+          { name: 'Ht', value: 'ht' },
+          { name: 'Hu', value: 'hu' },
+          { name: 'Hy', value: 'hy' },
+          { name: 'Ia', value: 'ia' },
+          { name: 'ID', value: 'id' },
+          { name: 'Ig', value: 'ig' },
+          { name: 'Is', value: 'is' },
+          { name: 'It', value: 'it' },
+          { name: 'Iw', value: 'iw' },
+          { name: 'Ja', value: 'ja' },
+          { name: 'Jw', value: 'jw' },
+          { name: 'Ka', value: 'ka' },
+          { name: 'Kg', value: 'kg' },
+          { name: 'Kk', value: 'kk' },
+          { name: 'Kl', value: 'kl' },
+          { name: 'Km', value: 'km' },
+          { name: 'Kn', value: 'kn' },
+          { name: 'Ko', value: 'ko' },
+          { name: 'Kri', value: 'kri' },
+          { name: 'Ku', value: 'ku' },
+          { name: 'Ky', value: 'ky' },
+          { name: 'La', value: 'la' },
+          { name: 'Lg', value: 'lg' },
+          { name: 'Ln', value: 'ln' },
+          { name: 'Lo', value: 'lo' },
+          { name: 'Loz', value: 'loz' },
+          { name: 'Lt', value: 'lt' },
+          { name: 'Lua', value: 'lua' },
+          { name: 'Lv', value: 'lv' },
+          { name: 'Mfe', value: 'mfe' },
+          { name: 'Mg', value: 'mg' },
+          { name: 'Mi', value: 'mi' },
+          { name: 'Mk', value: 'mk' },
+          { name: 'Ml', value: 'ml' },
+          { name: 'Mn', value: 'mn' },
+          { name: 'Mo', value: 'mo' },
+          { name: 'Mr', value: 'mr' },
+          { name: 'Ms', value: 'ms' },
+          { name: 'Mt', value: 'mt' },
+          { name: 'Mv', value: 'mv' },
+          { name: 'My', value: 'my' },
+          { name: 'Ne', value: 'ne' },
+          { name: 'Nl', value: 'nl' },
+          { name: 'Nn', value: 'nn' },
+          { name: 'No', value: 'no' },
+          { name: 'Nso', value: 'nso' },
+          { name: 'Ny', value: 'ny' },
+          { name: 'Nyn', value: 'nyn' },
+          { name: 'Oc', value: 'oc' },
+          { name: 'Om', value: 'om' },
+          { name: 'Or', value: 'or' },
+          { name: 'Pa', value: 'pa' },
+          { name: 'Pcm', value: 'pcm' },
+          { name: 'Pl', value: 'pl' },
+          { name: 'Ps', value: 'ps' },
+          { name: 'Pt', value: 'pt' },
+          { name: 'Pt Br', value: 'pt-br' },
+          { name: 'Pt Pt', value: 'pt-pt' },
+          { name: 'Qu', value: 'qu' },
+          { name: 'Rm', value: 'rm' },
+          { name: 'Rn', value: 'rn' },
+          { name: 'Ro', value: 'ro' },
+          { name: 'Ru', value: 'ru' },
+          { name: 'Rw', value: 'rw' },
+          { name: 'Sd', value: 'sd' },
+          { name: 'Sh', value: 'sh' },
+          { name: 'Si', value: 'si' },
+          { name: 'Sk', value: 'sk' },
+          { name: 'Sl', value: 'sl' },
+          { name: 'Sn', value: 'sn' },
+          { name: 'So', value: 'so' },
+          { name: 'Sq', value: 'sq' },
+          { name: 'Sr', value: 'sr' },
+          { name: 'Sr Me', value: 'sr-me' },
+          { name: 'St', value: 'st' },
+          { name: 'Su', value: 'su' },
+          { name: 'Sv', value: 'sv' },
+          { name: 'Sw', value: 'sw' },
+          { name: 'Ta', value: 'ta' },
+          { name: 'Te', value: 'te' },
+          { name: 'Tg', value: 'tg' },
+          { name: 'Th', value: 'th' },
+          { name: 'Ti', value: 'ti' },
+          { name: 'Tk', value: 'tk' },
+          { name: 'Tl', value: 'tl' },
+          { name: 'Tn', value: 'tn' },
+          { name: 'To', value: 'to' },
+          { name: 'Tr', value: 'tr' },
+          { name: 'Tt', value: 'tt' },
+          { name: 'Tum', value: 'tum' },
+          { name: 'Tw', value: 'tw' },
+          { name: 'Ug', value: 'ug' },
+          { name: 'Uk', value: 'uk' },
+          { name: 'Ur', value: 'ur' },
+          { name: 'Uz', value: 'uz' },
+          { name: 'Vi', value: 'vi' },
+          { name: 'Vu', value: 'vu' },
+          { name: 'Wo', value: 'wo' },
+          { name: 'Ws', value: 'ws' },
+          { name: 'Xh', value: 'xh' },
+          { name: 'Xx Bork', value: 'xx-bork' },
+          { name: 'Xx Elmer', value: 'xx-elmer' },
+          { name: 'Xx Hacker', value: 'xx-hacker' },
+          { name: 'Xx Klingon', value: 'xx-klingon' },
+          { name: 'Xx Pirate', value: 'xx-pirate' },
+          { name: 'Yi', value: 'yi' },
+          { name: 'Yo', value: 'yo' },
+          { name: 'Zh Cn', value: 'zh-cn' },
+          { name: 'Zh Tw', value: 'zh-tw' },
+          { name: 'Zu', value: 'zu' },
+        ],
+        default: 'en',
+        description: 'Set the interface language for search results',
+        routing: {
+          request: {
+            qs: {
+              hl: '={{$value}}',
+            },
+          },
+        },
+      },
+    ],
+    displayOptions,
+  },
+  {
+    displayName: 'Filters',
+    name: 'filters',
+    type: 'collection',
+    placeholder: 'Add Filters',
+    default: {},
+    options: [
+      {
+        displayName: 'Citations Filter',
+        name: 'as_vis',
+        type: 'options',
+        options: [
+          { name: 'Off', value: 0 },
+          { name: 'On', value: 1 },
+        ],
+        default: 0,
+        description: 'Whether to apply the citations filter',
+        routing: {
+          request: {
+            qs: {
+              as_vis: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Duplicate Content Filter',
+        name: 'filter',
+        type: 'options',
+        options: [
+          { name: 'Off', value: 0 },
+          { name: 'On', value: 1 },
+        ],
+        default: 1,
+        description: 'Control duplicate content and host crowding filters',
+        routing: {
+          request: {
+            qs: {
+              filter: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'End Year',
+        name: 'as_yhi',
+        type: 'number',
+        typeOptions: {
+          minValue: 1900,
+          numberPrecision: 0,
+        },
+        default: 1900,
+        description: 'Limit results to documents published in or before this year',
+        routing: {
+          request: {
+            qs: {
+              as_yhi: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Patent and US Court Filter',
+        name: 'as_sdt',
+        type: 'string',
+        default: '0',
+        description: 'Filter results by patent and US court content',
+        routing: {
+          request: {
+            qs: {
+              as_sdt: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Review Articles Filter',
+        name: 'as_rr',
+        type: 'options',
+        options: [
+          { name: 'Off', value: 0 },
+          { name: 'On', value: 1 },
+        ],
+        default: 0,
+        description: 'Whether to apply the review articles filter',
+        routing: {
+          request: {
+            qs: {
+              as_rr: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Sort Mode',
+        name: 'scisbd',
+        type: 'options',
+        options: [
+          { name: 'Date', value: 1 },
+          { name: 'Mode 2', value: 2 },
+          { name: 'Relevance', value: 0 },
+        ],
+        default: 0,
+        description: 'Choose the sort and filter mode for results',
+        routing: {
+          request: {
+            qs: {
+              scisbd: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Source',
+        name: 'source',
+        type: 'string',
+        default: '',
+        description: 'Filter results by source',
+        routing: {
+          request: {
+            qs: {
+              source: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Start Year',
+        name: 'as_ylo',
+        type: 'number',
+        typeOptions: {
+          minValue: 1900,
+          numberPrecision: 0,
+        },
+        default: 1900,
+        description: 'Limit results to documents published in or after this year',
+        routing: {
+          request: {
+            qs: {
+              as_ylo: '={{$value}}',
+            },
+          },
+        },
+      },
+    ],
+    displayOptions,
+  },
+  {
+    displayName: 'Pagination',
+    name: 'pagination',
+    type: 'collection',
+    placeholder: 'Add Pagination',
+    default: {},
+    options: [
+      {
+        displayName: 'Page',
+        name: 'page',
+        type: 'number',
+        typeOptions: {
+          minValue: 1,
+          numberPrecision: 0,
+        },
+        default: 1,
+        description: 'Choose the results page number',
+        routing: {
+          request: {
+            qs: {
+              page: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Results Per Page',
+        name: 'num',
+        type: 'number',
+        typeOptions: {
+          minValue: 1,
+          maxValue: 20,
+          numberPrecision: 0,
+        },
+        default: 10,
+        description: 'Set the number of results per page, up to 20',
+        routing: {
+          request: {
+            qs: {
+              num: '={{$value}}',
+            },
+          },
+        },
+      },
+    ],
+    displayOptions,
+  },
+  {
+    displayName: 'Zero Data Retention',
+    name: 'zero_data_retention',
+    type: 'collection',
+    placeholder: 'Add Zero Data Retention',
+    default: {},
+    options: [
+      {
+        displayName: 'Zero Retention',
+        name: 'zero_retention',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to disable all logging and persistent storage. No request parameters, HTML, or JSON responses are stored or logged. Suitable for high-compliance use cases. Debugging and support may be limited while enabled.',
+        routing: {
+          request: {
+            qs: {
+              zero_retention: '={{$value}}',
+            },
+          },
+        },
+      },
+    ],
+    displayOptions,
+  },
+];
+
+export const google_scholar = {
+  resource,
+  properties,
+  docsUrl: 'https://www.searchapi.io/docs/google-scholar',
+};
